@@ -1,25 +1,25 @@
 # Plant Disease Detection Using Deep Learning
 
-An image-based plant disease classification system built using Convolutional Neural Networks (CNN) and MobileNetV2 transfer learning. The project identifies plant disease categories from leaf images and uses Grad-CAM to visualize the regions influencing model predictions.
+A deep learning-based plant disease classification system using CNN and MobileNetV2 transfer learning. The project classifies plant leaf images into 38 disease and healthy categories, with Grad-CAM visualizations for model interpretability and a Streamlit web application for interactive predictions.
 
 ## Project Overview
 
 Plant diseases can significantly affect agricultural productivity and crop quality. Early identification can help farmers and agricultural researchers take appropriate preventive measures.
 
-This project develops a deep learning-based image classification system that analyses plant leaf images and predicts their corresponding disease categories.
+This project develops an image-based classification system that analyses plant leaf images and predicts their corresponding disease categories.
 
-The trained model is integrated into a Streamlit web application, allowing users to upload leaf images and receive classification results through a simple interface.
+The trained model is integrated into a Streamlit application, allowing users to upload leaf images and receive predictions with confidence scores and visual explanations.
 
-## Features
+## Key Features
 
-- Plant disease classification using leaf images.
-- CNN-based baseline classification model.
+- Plant disease classification across 38 categories.
+- Custom CNN baseline model.
 - MobileNetV2 transfer learning.
 - Fine-tuning of pretrained model layers.
-- Top-3 disease prediction results.
-- Model evaluation using accuracy, precision, recall and F1-score.
+- Top-3 disease predictions.
+- Model evaluation using precision, recall and F1-score.
 - Confusion matrix visualization.
-- Grad-CAM-based explainable AI visualization.
+- Grad-CAM-based explainable AI.
 - Interactive Streamlit web application.
 
 ## Technology Stack
@@ -28,10 +28,9 @@ The trained model is integrated into a Streamlit web application, allowing users
 |---|---|
 | Programming Language | Python |
 | Deep Learning | TensorFlow / Keras |
-| Model Architecture | CNN, MobileNetV2 |
-| Computer Vision | Image Processing |
+| Model Architectures | CNN, MobileNetV2 |
 | Explainable AI | Grad-CAM |
-| Data Visualization | Matplotlib |
+| Visualization | Matplotlib |
 | Web Application | Streamlit |
 | Development Environment | Google Colab |
 | Version Control | Git and GitHub |
@@ -40,37 +39,36 @@ The trained model is integrated into a Streamlit web application, allowing users
 
 **PlantVillage Dataset**
 
-The PlantVillage dataset contains images of healthy and diseased plant leaves across multiple crop and disease categories.
+The project uses the PlantVillage color-image dataset.
 
-Dataset characteristics:
-
-- Approximately 54,000 images in the commonly used PlantVillage collection.
-- 38 classification categories in the standard color-image version.
-- Images of healthy and diseased plant leaves.
-
-The dataset is used to train and evaluate the classification models.
+Dataset details:
+- Total images: 54,305
+- Classification categories: 38
+- Training images: 43,444
+- Validation images: 10,861
+- Training-validation split: 80:20
 
 Dataset source: [PlantVillage Dataset – GitHub](https://github.com/spMohanty/PlantVillage-Dataset)
 
 ## Project Workflow
 
 1. Dataset acquisition and preprocessing.
-2. Image resizing and label preparation.
-3. Training a CNN baseline model.
-4. Implementing MobileNetV2 transfer learning.
-5. Fine-tuning selected pretrained layers.
-6. Evaluating model performance.
-7. Generating Grad-CAM visualizations.
-8. Integrating the trained model into a Streamlit application.
+2. Image resizing to 224 × 224 pixels.
+3. Training and validation dataset preparation.
+4. Building a CNN baseline classifier.
+5. Implementing MobileNetV2 transfer learning.
+6. Fine-tuning selected pretrained layers.
+7. Evaluating model performance.
+8. Generating Grad-CAM visualizations.
+9. Integrating the trained model into a Streamlit application.
 
-## Model Architecture
+## Model Architectures
 
 ### 1. CNN Baseline
 
-A custom Convolutional Neural Network is implemented to establish baseline classification performance.
+A custom Convolutional Neural Network was developed to establish baseline classification performance.
 
-Architecture:
-
+Architecture components:
 - Convolutional layers
 - ReLU activation
 - Max pooling
@@ -79,34 +77,67 @@ Architecture:
 - Dropout regularization
 - Softmax output layer
 
-### 2. MobileNetV2
+**Validation Accuracy: 96.63%**
 
-MobileNetV2 is used as the primary transfer learning architecture.
+### 2. MobileNetV2 Transfer Learning
 
-The pretrained ImageNet feature extractor is combined with a custom classification head.
+MobileNetV2 was implemented using pretrained ImageNet weights.
 
-Training involves:
+The pretrained feature extractor was initially frozen while a custom classification head was trained.
 
+Training involved:
 - Loading ImageNet pretrained weights.
-- Freezing pretrained layers initially.
-- Training the custom classification head.
-- Unfreezing selected layers.
-- Fine-tuning with a lower learning rate.
+- Freezing the pretrained feature extraction layers.
+- Training a custom classification head.
+- Fine-tuning selected pretrained layers.
+- Using a lower learning rate for fine-tuning.
+
+**Initial Transfer Learning Validation Accuracy: 95.24%**
+
+### 3. Fine-Tuned MobileNetV2
+
+The final model was obtained by unfreezing selected MobileNetV2 layers and fine-tuning them with a learning rate of 0.00001.
+
+**Best Validation Accuracy: 97.50%**
+
+## Model Performance Comparison
+
+| Model | Validation Accuracy |
+|---|---:|
+| CNN Baseline | 96.63% |
+| MobileNetV2 Transfer Learning | 95.24% |
+| Fine-Tuned MobileNetV2 | **97.50%** |
+
+Fine-tuning improved the validation accuracy of MobileNetV2 and produced the best-performing model among the three evaluated configurations.
+
+## Classification Evaluation
+
+The fine-tuned MobileNetV2 model was evaluated using a classification report and confusion matrix.
+
+| Metric | Macro Average | Weighted Average |
+|---|---:|---:|
+| Precision | 0.97 | 0.98 |
+| Recall | 0.96 | 0.97 |
+| F1-score | 0.96 | 0.97 |
+
+Overall classification accuracy was approximately 97%, rounded to two decimal places in the classification report.
 
 ## Explainable AI – Grad-CAM
 
-Gradient-weighted Class Activation Mapping (Grad-CAM) is implemented to visualize image regions that influence the model's classification output.
+Gradient-weighted Class Activation Mapping (Grad-CAM) was implemented to visualize image regions influencing the model's classification output.
 
-This provides an additional level of interpretability by highlighting areas that contribute to a prediction.
+The heatmap provides an interpretation of where the model focuses when predicting a disease category.
+
+This improves the interpretability of the classification system, although highlighted regions do not represent verified disease boundaries.
 
 ## Web Application
 
-The trained MobileNetV2 model is integrated into a Streamlit application.
+The trained fine-tuned MobileNetV2 model is integrated into a Streamlit web application.
 
 Application functionality:
 
 1. Upload a plant leaf image.
-2. Preprocess the uploaded image.
+2. Preprocess the image.
 3. Generate disease classification predictions.
 4. Display prediction confidence.
 5. Show the top three predicted categories.
@@ -156,46 +187,24 @@ pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-The application will be available at:
+Open the application at:
 
 ```text
 http://localhost:8501
 ```
 
-## Model Evaluation
+## Limitations
 
-The project evaluates model performance using:
-
-- Training accuracy
-- Validation accuracy
-- Training and validation loss
-- Precision
-- Recall
-- F1-score
-- Confusion matrix
-
-### Model Performance
-
-| Model | Validation Accuracy |
-|---|---|
-| CNN Baseline | To be updated |
-| MobileNetV2 | To be updated |
-| MobileNetV2 Fine-tuned | To be updated |
-
-*Replace these placeholders with the actual results from your notebook.*
+- Predictions are limited to the 38 categories represented in the training dataset.
+- Validation results may not reflect performance on real-world field images.
+- The dataset uses an image-level random split rather than a separate independent test dataset.
+- Softmax confidence scores are not calibrated probabilities.
+- Grad-CAM provides visual explanations but does not perform disease segmentation.
 
 ## Future Enhancements
 
-- Test model performance on real-world field images.
-- Improve generalization across different lighting and background conditions.
-- Add detailed disease descriptions.
-- Include disease prevention and management recommendations.
-- Deploy the application online.
+- Evaluate performance on independent real-world plant images.
+- Improve generalization under different lighting and background conditions.
+- Add disease descriptions and prevention recommendations.
 - Explore additional plant disease datasets.
-
-## Limitations
-
-- Predictions are limited to the disease categories represented in the training dataset.
-- Performance on real-world images may differ from validation performance.
-- Softmax confidence scores are not calibrated probabilities.
-- Grad-CAM highlights influential image regions but does not provide precise disease segmentation.
+- Deploy the application online.
